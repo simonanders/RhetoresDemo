@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simon Anderson — Assistant Family Office | Rhétorès Finance</title>
+  <meta name="description" content="Site démonstrateur conçu pour Rhétorès Finance : reporting patrimonial, structuration de données, pédagogie client.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════
+       CSS — VARIABLES & RESET
+       ═══════════════════════════════════════════ */
+    :root {
+      --blue-dark: #0B1D3A;
+      --blue-medium: #142E55;
+      --blue-light: #1C3F73;
+      --gold: #C5A258;
+      --gold-light: #D4B76A;
+      --gold-pale: #F0E6CC;
+      --white: #FFFFFF;
+      --off-white: #FAF8F5;
+      --gray-light: #F2F0ED;
+      --gray-medium: #B0ADAA;
+      --gray-dark: #6B6966;
+      --text-dark: #1A1A1A;
+      --text-body: #3A3A3A;
+      --shadow-sm: 0 2px 8px rgba(11,29,58,0.06);
+      --shadow-md: 0 4px 20px rgba(11,29,58,0.10);
+      --shadow-lg: 0 8px 40px rgba(11,29,58,0.14);
+      --radius: 8px;
+      --radius-lg: 16px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+      --max-width: 1200px;
+      --nav-height: 72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', 'Roboto', sans-serif;
+      color: var(--text-body);
+      background: var(--off-white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Playfair Display', serif;
+      color: var(--blue-dark);
+      line-height: 1.3;
+    }
+
+    a { color: var(--gold); text-decoration: none; transition: color var(--transition); }
+    a:hover { color: var(--gold-light); }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ═══════════════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════════════ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-height);
+      background: rgba(11,29,58,0.95);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    .navbar.scrolled {
+      background: rgba(11,29,58,0.98);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .nav-logo {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+    .nav-logo-placeholder {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--blue-dark) !important;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .nav-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* Burger */
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 8px;
+    }
+    .burger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .burger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    @media (max-width: 900px) {
+      .burger { display: flex; }
+      .nav-links {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0; right: 0;
+        background: var(--blue-dark);
+        flex-direction: column;
+        padding: 32px 24px;
+        gap: 20px;
+        transform: translateY(-120%);
+        transition: transform var(--transition);
+      }
+      .nav-links.open { transform: translateY(0); }
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO
+       ═══════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--blue-dark);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('images/hero-family-office.jpg') center/cover no-repeat;
+      opacity: 0.3;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(11,29,58,0.92) 0%, rgba(20,46,85,0.8) 100%);
+    }
+    .hero .container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+      padding-top: calc(var(--nav-height) + 40px);
+      padding-bottom: 60px;
+    }
+    .hero-text { flex: 1; max-width: 620px; }
+    .hero-text h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--white);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    .hero-text h1 span { color: var(--gold); }
+    .hero-text p {
+      color: rgba(255,255,255,0.8);
+      font-size: 1.1rem;
+      margin-bottom: 36px;
+      line-height: 1.8;
+    }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--blue-dark);
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(197,162,88,0.3);
+      color: var(--blue-dark);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.4);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .hero-photo {
+      flex-shrink: 0;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid rgba(197,162,88,0.4);
+      box-shadow: 0 0 60px rgba(197,162,88,0.15);
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* Placeholder si pas d'image */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--blue-medium), var(--blue-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 0.75rem;
+      text-align: center;
+      padding: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .hero .container { flex-direction: column-reverse; text-align: center; gap: 32px; }
+      .hero-buttons { justify-content: center; }
+      .hero-photo { width: 180px; height: 180px; }
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTIONS COMMUNES
+       ═══════════════════════════════════════════ */
+    .section {
+      padding: 100px 0;
+    }
+    .section-alt {
+      background: var(--gray-light);
+    }
+    .section-dark {
+      background: var(--blue-dark);
+      color: var(--white);
+    }
+    .section-dark h2, .section-dark h3 { color: var(--white); }
+    .section-title {
+      text-align: center;
+      margin-bottom: 16px;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--gray-dark);
+      max-width: 640px;
+      margin: 0 auto 60px;
+      font-size: 1.05rem;
+    }
+    .section-dark .section-subtitle { color: rgba(255,255,255,0.65); }
+    .gold-line {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: 16px auto 20px;
+      border-radius: 2px;
+    }
+
+    /* Animation au scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION COMPRENDRE RHÉTORÈS
+       ═══════════════════════════════════════════ */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+    .intro-block p {
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-bottom: 80px;
+    }
+    .pillar-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .pillar-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 20px;
+      background: var(--gold-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .pillar-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+    .pillar-card p {
+      font-size: 0.9rem;
+      color: var(--gray-dark);
+    }
+
+    /* Timeline parcours client */
+    .timeline-client {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      position: relative;
+      padding: 20px 0;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .timeline-client::before {
+      content: '';
+      position: absolute;
+      top: 48px;
+      left: 5%;
+      right: 5%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-pale), var(--gold), var(--gold-pale));
+    }
+    .timeline-step {
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      position: relative;
+    }
+    .timeline-dot {
+      width: 36px;
+      height: 36px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 0 4px var(--off-white);
+    }
+    .timeline-step h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .timeline-step p {
+      font-size: 0.78rem;
+      color: var(--gray-dark);
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION DÉMONSTRATEUR
+       ═══════════════════════════════════════════ */
+    .demo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 40px;
+      justify-content: center;
+    }
+    .demo-tab {
+      padding: 12px 24px;
+      border: 1.5px solid var(--gray-medium);
+      border-radius: 30px;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-body);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .demo-tab:hover, .demo-tab.active {
+      background: var(--blue-dark);
+      color: var(--white);
+      border-color: var(--blue-dark);
+    }
+    .demo-panel {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .demo-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    /* Formulaire onboarding */
+    .form-steps { margin-bottom: 24px; }
+    .step-indicators {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 32px;
+    }
+    .step-ind {
+      flex: 1;
+      height: 4px;
+      background: var(--gray-light);
+      border-radius: 2px;
+      transition: background var(--transition);
+    }
+    .step-ind.done { background: var(--gold); }
+    .step-ind.current { background: var(--blue-dark); }
+
+    .form-step { display: none; }
+    .form-step.active { display: block; }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      margin-bottom: 6px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #ddd;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color var(--transition);
+      background: var(--white);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .form-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    /* Dashboard */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .kpi-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gray-dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .kpi-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--gray-medium);
+      margin-top: 4px;
+    }
+
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 768px) {
+      .charts-row { grid-template-columns: 1fr; }
+    }
+    .chart-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .chart-card h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--blue-dark);
+    }
+    .chart-card canvas {
+      width: 100% !important;
+      max-height: 280px;
+    }
+
+    /* Tableau gouvernance / CRM */
+    .data-table-wrapper {
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .data-table th {
+      background: var(--blue-dark);
+      color: var(--white);
+      padding: 14px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .data-table th:first-child { border-radius: var(--radius) 0 0 0; }
+    .data-table th:last-child { border-radius: 0 var(--radius) 0 0; }
+    .data-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+    .data-table tr:hover td {
+      background: rgba(197,162,88,0.06);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-green { background: #E8F5E9; color: #2E7D32; }
+    .badge-orange { background: #FFF3E0; color: #E65100; }
+    .badge-blue { background: #E3F2FD; color: #1565C0; }
+    .badge-gray { background: #ECEFF1; color: #546E7A; }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      background: var(--white);
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--blue-dark);
+      color: var(--white);
+      border-color: var(--blue-dark);
+    }
+
+    .add-form {
+      background: var(--gray-light);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 20px;
+    }
+    .add-form h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    /* Synthèse */
+    .synthese-card {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-medium) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      margin-top: 32px;
+    }
+    .synthese-card h3 { color: var(--gold); margin-bottom: 16px; }
+    .synthese-card p { color: rgba(255,255,255,0.85); line-height: 1.8; }
+
+    /* ═══════════════════════════════════════════
+       SECTION PROFIL & PARCOURS
+       ═══════════════════════════════════════════ */
+    .profil-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 48px;
+    }
+    @media (max-width: 900px) {
+      .profil-grid { grid-template-columns: 1fr; }
+    }
+    .profil-sidebar {
+      position: sticky;
+      top: calc(var(--nav-height) + 24px);
+      align-self: start;
+    }
+    .profil-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .profil-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 20px;
+      border: 3px solid var(--gold-pale);
+    }
+    .profil-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+    .profil-card .role {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .profil-links {
+      list-style: none;
+      margin-top: 20px;
+      text-align: left;
+    }
+    .profil-links li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-light);
+      font-size: 0.9rem;
+    }
+    .profil-links li:last-child { border-bottom: none; }
+    .profil-links a { display: flex; align-items: center; gap: 10px; }
+    .profil-bullet {
+      list-style: none;
+      margin-top: 20px;
+      text-align: left;
+    }
+    .profil-bullet li {
+      position: relative;
+      padding: 6px 0 6px 16px;
+      font-size: 0.85rem;
+      color: var(--text-body);
+      text-align: left;
+    }
+    .profil-bullet li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    /* Parcours détail */
+    .parcours-block {
+      margin-bottom: 48px;
+    }
+    .parcours-block h3 {
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--gold-pale);
+    }
+
+    .exp-card {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 28px;
+      padding: 24px;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition);
+    }
+    .exp-card:hover { box-shadow: var(--shadow-md); }
+    .exp-thumb {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .exp-content { flex: 1; }
+    .exp-content h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      margin-bottom: 4px;
+    }
+    .exp-content .meta {
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .exp-content p {
+      font-size: 0.9rem;
+      color: var(--gray-dark);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .skill-category h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      margin-bottom: 12px;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .skill-tag {
+      background: var(--gold-pale);
+      color: var(--blue-dark);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION MÉTHODOLOGIE
+       ═══════════════════════════════════════════ */
+    .methodo-narrative {
+      max-width: 800px;
+      margin: 0 auto 60px;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      text-align: center;
+      color: rgba(255,255,255,0.8);
+    }
+    .usecases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .usecase-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      transition: transform var(--transition), background var(--transition);
+    }
+    .usecase-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.1);
+    }
+    .usecase-num {
+      display: inline-block;
+      width: 36px;
+      height: 36px;
+      background: var(--gold);
+      color: var(--blue-dark);
+      border-radius: 50%;
+      text-align: center;
+      line-height: 36px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    .usecase-card h4 {
+      font-family: 'Inter', sans-serif;
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .usecase-card p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION CONTACT
+       ═══════════════════════════════════════════ */
+    .contact-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .contact-inner p {
+      font-size: 1.1rem;
+      margin-bottom: 36px;
+      color: var(--gray-dark);
+    }
+    .contact-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .contact-form {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+    }
+    .contact-form h4 {
+      font-family: 'Inter', sans-serif;
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 1.05rem;
+    }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════ */
+    footer {
+      background: var(--blue-dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.82rem;
+    }
+    footer a { color: var(--gold); }
+
+    /* ═══════════════════════════════════════════
+       MODAL REPORTING
+       ═══════════════════════════════════════════ */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-content {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 48px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--gray-dark);
+    }
+
+    /* Print styles pour le reporting */
+    @media print {
+      .navbar, .modal-close, .no-print { display: none !important; }
+      .modal-overlay { position: static; background: none; }
+      .modal-content { max-height: none; box-shadow: none; padding: 0; }
+      body { background: white; }
+    }
+
+    /* Reporting PDF template */
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--gold);
+      padding-bottom: 20px;
+      margin-bottom: 32px;
+    }
+    .report-header h2 { font-size: 1.5rem; }
+    .report-section { margin-bottom: 28px; }
+    .report-section h3 {
+      font-size: 1.1rem;
+      color: var(--blue-dark);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+    .report-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .report-kpi {
+      background: var(--gray-light);
+      padding: 16px;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+    .report-kpi strong {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--blue-dark);
+    }
+    .report-kpi span { font-size: 0.8rem; color: var(--gray-dark); }
+
+    /* Dark mode toggle */
+    .dark-toggle {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--blue-dark);
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-md);
+    }
+    .dark-toggle:hover { transform: scale(1.1); }
+
+    /* Dark mode */
+    body.dark {
+      --off-white: #0F1923;
+      --gray-light: #162131;
+      --white: #1A2A3D;
+      --text-body: #C8C8C8;
+      --text-dark: #E8E8E8;
+      --gray-dark: #8A8A8A;
+    }
+    body.dark .pillar-card,
+    body.dark .exp-card,
+    body.dark .kpi-card,
+    body.dark .chart-card,
+    body.dark .profil-card,
+    body.dark .contact-form {
+      border-color: rgba(255,255,255,0.06);
+    }
+    body.dark h1, body.dark h2, body.dark h3, body.dark h4 { color: var(--white); }
+    body.dark .pillar-card h3,
+    body.dark .exp-content h4,
+    body.dark .chart-card h4 { color: #E0E0E0; }
+    body.dark .section-title { color: #E8E8E8; }
+    body.dark .form-group input,
+    body.dark .form-group select,
+    body.dark .form-group textarea {
+      background: #1A2A3D;
+      border-color: #2A3A4D;
+      color: #E0E0E0;
+    }
+    body.dark .data-table td { border-color: #2A3A4D; }
+    body.dark .skill-tag { background: var(--blue-medium); color: var(--gold-pale); }
+    body.dark .pillar-icon { background: var(--blue-medium); }
+    body.dark .filter-btn { background: #1A2A3D; border-color: #2A3A4D; color: #C8C8C8; }
+
+    /* ═══════════════════════════════════════════
+       FIX RESPONSIVE PROFIL
+       ═══════════════════════════════════════════ */
+    @media (max-width: 1200px) {
+      .profil-grid {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+      }
+      .profil-sidebar {
+        position: static !important;
+        width: 100% !important;
+        margin-bottom: 2rem !important;
+      }
+      .profil-main {
+        width: 100% !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .profil-grid {
+        padding: 0 !important;
+      }
+      .exp-card {
+        flex-direction: column !important;
+      }
+      .exp-thumb {
+        width: 100% !important;
+        height: 160px !important;
+      }
+      .skills-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       MACRO & MARCHÉS
+       ═══════════════════════════════════════════ */
+    .macro-indicators-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .macro-ind-card {
+      background: var(--gray-light);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .macro-ind-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .macro-ind-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .macro-ind-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--blue-dark);
+    }
+    body.dark .macro-ind-name { color: #E0E0E0; }
+    .macro-ind-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 8px;
+    }
+    body.dark .macro-ind-value { color: #E0E0E0; }
+    .macro-ind-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .macro-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .macro-tag-actions { background: #E3F2FD; color: #1565C0; }
+    .macro-tag-taux { background: #FFF3E0; color: #E65100; }
+    .macro-tag-credit { background: #F3E5F5; color: #7B1FA2; }
+    .macro-tag-pc { background: #E8F5E9; color: #2E7D32; }
+    body.dark .macro-tag-actions { background: #1A3352; color: #64B5F6; }
+    body.dark .macro-tag-taux { background: #3E2723; color: #FFB74D; }
+    body.dark .macro-tag-credit { background: #2A1A33; color: #CE93D8; }
+    body.dark .macro-tag-pc { background: #1B3021; color: #81C784; }
+    .macro-trend {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .macro-trend-pos { color: #2E7D32; }
+    .macro-trend-neg { color: #C62828; }
+    .macro-trend-neu { color: #F9A825; }
+
+    .macro-news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .macro-news-card {
+      background: var(--gray-light);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      border-left: 4px solid var(--gold);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .macro-news-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .macro-news-card h5 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    body.dark .macro-news-card h5 { color: #E0E0E0; }
+    .macro-news-source {
+      font-size: 0.78rem;
+      color: var(--gray-dark);
+      margin-bottom: 10px;
+    }
+    .macro-news-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .macro-focus-card {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-medium) 100%);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      border-left: 5px solid var(--gold);
+    }
+    .macro-focus-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--blue-dark);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 16px;
+    }
+    .macro-focus-bullets {
+      list-style: none;
+    }
+    .macro-focus-bullets li {
+      position: relative;
+      padding: 10px 0 10px 20px;
+      color: rgba(255,255,255,0.82);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .macro-focus-bullets li:last-child { border-bottom: none; }
+    .macro-focus-bullets li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+    body.dark .macro-ind-card { background: #162131; }
+    body.dark .macro-news-card { background: #162131; }
+
+    /* ═══════════════════════════════════════════
+       UTILITAIRES
+       ═══════════════════════════════════════════ */
+    .text-gold { color: var(--gold); }
+    .text-center { text-align: center; }
+    .mt-24 { margin-top: 24px; }
+    .mb-24 { margin-bottom: 24px; }
+    .mb-40 { margin-bottom: 40px; }
+
+    /* ═══════════════════════════════════════════
+       FIX RESPONSIVE — PHOTOS FORMATIONS/EXPÉRIENCES
+       ═══════════════════════════════════════════ */
+
+    /* Base : toutes les images dans les vignettes couvrent bien leur conteneur */
+    .exp-thumb img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block !important;
+    }
+
+    /* Tablette / écran réduit */
+    @media (max-width: 1200px) {
+      .exp-thumb {
+        width: 110px !important;
+        height: 110px !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        flex-shrink: 0 !important;
+      }
+      .profil-avatar {
+        width: 120px !important;
+        height: 120px !important;
+      }
+      .hero-photo {
+        width: 200px !important;
+        height: 200px !important;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .exp-card {
+        flex-direction: column !important;
+        align-items: center !important;
+      }
+      .exp-thumb {
+        width: 100% !important;
+        height: 160px !important;
+        max-height: 180px !important;
+        border-radius: 12px !important;
+        margin-bottom: 12px !important;
+      }
+      .profil-avatar {
+        width: 100px !important;
+        height: 100px !important;
+      }
+      .hero-photo {
+        width: 150px !important;
+        height: 150px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════════════ -->
+  <nav class="navbar" role="navigation" aria-label="Navigation principale">
+    <div class="container">
+      <!-- TODO: Remplacer par le vrai logo Rhétorès -->
+      <a href="#hero" class="nav-logo-placeholder">RHÉTORÈS</a>
+      <button class="burger" aria-label="Menu" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#comprendre" onclick="closeMenu()">Family Office</a></li>
+        <li><a href="#demonstrateur" onclick="closeMenu()">Outil patrimonial</a></li>
+        <li><a href="#profil" onclick="closeMenu()">Profil</a></li>
+        <li><a href="#methodologie" onclick="closeMenu()">Méthodologie</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+        <!-- TODO: Lien vers le vrai PDF du CV -->
+        <li><a href="cv-simon-anderson.pdf" class="nav-cta" onclick="closeMenu()" download>Télécharger le CV</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+       ═══════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-text">
+        <h1>Assistant <span>Family Office</span><br>Ingénierie patrimoniale &amp; Reporting sur&#8209;mesure</h1>
+        <p>Un site démonstrateur conçu pour illustrer la valeur que je peux apporter à Rhétorès&nbsp;Finance&nbsp;: structuration de données, reporting patrimonial et pédagogie client.</p>
+        <div class="hero-buttons">
+          <a href="#demonstrateur" class="btn btn-gold">Découvrir l'outil</a>
+          <a href="#profil" class="btn btn-outline">Voir mon profil</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <!-- TODO: Remplacer par votre photo portrait -->
+        <img src="images/photo-candidat.jpg" alt="Photo du candidat" onerror="this.parentElement.innerHTML='<div class=img-placeholder>Photo<br>candidat</div>'">
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       COMPRENDRE RHÉTORÈS & LE FAMILY OFFICE
+       ═══════════════════════════════════════════ -->
+  <section class="section" id="comprendre">
+    <div class="container">
+      <h2 class="section-title reveal">Comprendre Rhétorès &amp; le Family Office</h2>
+      <div class="gold-line reveal"></div>
+      <p class="section-subtitle reveal">Une approche globale du patrimoine, au service des familles et des dirigeants.</p>
+
+      <div class="intro-grid reveal">
+        <div class="intro-block">
+          <p>Le <strong>multi family office</strong> se distingue par son indépendance et sa capacité à coordonner l'ensemble des expertises nécessaires à la gestion d'un patrimoine complexe. Rhétorès Finance incarne cette philosophie en combinant conseil stratégique, ingénierie patrimoniale avancée et accompagnement de long terme pour ses clients familiaux et dirigeants.</p>
+        </div>
+        <div class="intro-block">
+          <p>De la <strong>structuration de holdings</strong> à l'<strong>allocation d'actifs</strong> diversifiée — private equity, immobilier, produits structurés, actifs numériques —, la mission est de protéger, développer et transmettre le patrimoine dans les meilleures conditions. La gouvernance familiale, le pilotage des risques et la pédagogie client constituent le socle de cette relation de confiance.</p>
+        </div>
+        <div class="intro-block">
+          <p>Rhétorès cultive également une dynamique interne forte : <strong>intrapreneuriat</strong>, formation continue via la Rhétorès Academy, et partage de la valeur créée. Le cabinet attire ainsi des profils alliant rigueur technique, vision entrepreneuriale et véritable sens du service client.</p>
+        </div>
+      </div>
+
+      <!-- 4 Piliers -->
+      <div class="pillars-grid">
+        <div class="pillar-card reveal">
+          <div class="pillar-icon">🏛️</div>
+          <h3>Structuration &amp; Gouvernance familiale</h3>
+          <p>Holdings, pactes d'associés, chartes familiales, conseils de famille — organiser le patrimoine pour les générations à venir.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon">📊</div>
+          <h3>Gestion &amp; Allocation d'actifs</h3>
+          <p>Diversification multi-classes : actions, obligations, private equity, immobilier, produits structurés, crypto-actifs.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon">⚙️</div>
+          <h3>Ingénierie patrimoniale &amp; Fiscalité</h3>
+          <p>Optimisation fiscale, démembrement, donations, assurance-vie luxembourgeoise, cession d'entreprise.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon">📋</div>
+          <h3>Reporting &amp; Pédagogie client</h3>
+          <p>Tableaux de bord consolidés, synthèses patrimoniales, accompagnement pédagogique lors des rendez-vous.</p>
+        </div>
+      </div>
+
+      <!-- Timeline parcours client -->
+      <h3 class="text-center reveal" style="margin-bottom: 36px;">Parcours type d'accompagnement client</h3>
+      <div class="timeline-client reveal">
+        <div class="timeline-step">
+          <div class="timeline-dot">1</div>
+          <h4>Découverte</h4>
+          <p>Prise de contact, compréhension des enjeux</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot">2</div>
+          <h4>Audit patrimonial</h4>
+          <p>Collecte exhaustive, analyse du patrimoine</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot">3</div>
+          <h4>Structuration</h4>
+          <p>Stratégie sur-mesure, scénarios chiffrés</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot">4</div>
+          <h4>Implémentation</h4>
+          <p>Mise en œuvre, coordination des partenaires</p>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot">5</div>
+          <h4>Reporting &amp; Gouvernance</h4>
+          <p>Suivi continu, conseils de famille</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       DÉMONSTRATEUR D'OUTIL PATRIMONIAL
+       ═══════════════════════════════════════════ -->
+  <section class="section section-alt" id="demonstrateur">
+    <div class="container">
+      <h2 class="section-title reveal">Démonstrateur d'outil patrimonial</h2>
+      <div class="gold-line reveal"></div>
+      <p class="section-subtitle reveal">Une web app de démonstration illustrant la collecte, l'analyse et le reporting de données patrimoniales.</p>
+
+      <!-- Onglets -->
+      <div class="demo-tabs reveal">
+        <button class="demo-tab active" onclick="switchTab('onboarding')" aria-label="Formulaire d'onboarding">Onboarding</button>
+        <button class="demo-tab" onclick="switchTab('dashboard')" aria-label="Dashboard patrimonial">Dashboard</button>
+        <button class="demo-tab" onclick="switchTab('gouvernance')" aria-label="Conseil de famille">Gouvernance</button>
+        <button class="demo-tab" onclick="switchTab('crm')" aria-label="Mini-CRM">Mini-CRM</button>
+        <button class="demo-tab" onclick="switchTab('reporting')" aria-label="Reporting">Reporting</button>
+        <button class="demo-tab" onclick="switchTab('macro')" aria-label="Macro et Marchés">Macro &amp; Marchés</button>
+      </div>
+
+      <!-- ═══ PANEL A : ONBOARDING ═══ -->
+      <div class="demo-panel active" id="panel-onboarding">
+        <div class="chart-card">
+          <h4>Formulaire d'onboarding patrimonial</h4>
+
+          <div class="step-indicators">
+            <div class="step-ind current" id="si-1"></div>
+            <div class="step-ind" id="si-2"></div>
+            <div class="step-ind" id="si-3"></div>
+            <div class="step-ind" id="si-4"></div>
+          </div>
+
+          <!-- Étape 1 : Infos générales -->
+          <div class="form-step active" id="step-1">
+            <h4 style="font-family:'Inter',sans-serif;font-size:1rem;margin-bottom:20px;">1. Informations générales</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-nom">Nom du client</label>
+                <input type="text" id="f-nom" placeholder="Famille Dupont" value="Famille Dupont">
+              </div>
+              <div class="form-group">
+                <label for="f-age">Âge du chef de famille</label>
+                <input type="number" id="f-age" placeholder="55" value="55">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-situation">Situation familiale</label>
+                <select id="f-situation">
+                  <option value="Marié(e)">Marié(e)</option>
+                  <option value="Pacsé(e)">Pacsé(e)</option>
+                  <option value="Célibataire">Célibataire</option>
+                  <option value="Divorcé(e)">Divorcé(e)</option>
+                  <option value="Veuf/Veuve">Veuf/Veuve</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="f-horizon">Horizon de placement</label>
+                <select id="f-horizon">
+                  <option value="Court terme (< 3 ans)">Court terme (&lt; 3 ans)</option>
+                  <option value="Moyen terme (3-8 ans)" selected>Moyen terme (3-8 ans)</option>
+                  <option value="Long terme (> 8 ans)">Long terme (&gt; 8 ans)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="f-risque">Profil de risque</label>
+              <select id="f-risque">
+                <option value="Prudent">Prudent</option>
+                <option value="Équilibré" selected>Équilibré</option>
+                <option value="Dynamique">Dynamique</option>
+                <option value="Offensif">Offensif</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Étape 2 : Patrimoine financier -->
+          <div class="form-step" id="step-2">
+            <h4 style="font-family:'Inter',sans-serif;font-size:1rem;margin-bottom:20px;">2. Patrimoine financier (en €)</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-liquidites">Liquidités</label>
+                <input type="number" id="f-liquidites" placeholder="0" value="350000">
+              </div>
+              <div class="form-group">
+                <label for="f-obligations">Obligations / Fonds euros</label>
+                <input type="number" id="f-obligations" placeholder="0" value="500000">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-actions">Actions / ETF</label>
+                <input type="number" id="f-actions" placeholder="0" value="800000">
+              </div>
+              <div class="form-group">
+                <label for="f-fonds">Fonds diversifiés</label>
+                <input type="number" id="f-fonds" placeholder="0" value="400000">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-pe">Private Equity</label>
+                <input type="number" id="f-pe" placeholder="0" value="600000">
+              </div>
+              <div class="form-group">
+                <label for="f-structures">Produits structurés</label>
+                <input type="number" id="f-structures" placeholder="0" value="250000">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-crypto">Crypto-actifs</label>
+                <input type="number" id="f-crypto" placeholder="0" value="100000">
+              </div>
+              <div class="form-group">
+                <label for="f-av">Assurance-vie</label>
+                <input type="number" id="f-av" placeholder="0" value="1200000">
+              </div>
+            </div>
+          </div>
+
+          <!-- Étape 3 : Patrimoine immobilier -->
+          <div class="form-step" id="step-3">
+            <h4 style="font-family:'Inter',sans-serif;font-size:1rem;margin-bottom:20px;">3. Patrimoine immobilier (en €)</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-rp">Résidence principale</label>
+                <input type="number" id="f-rp" placeholder="0" value="1500000">
+              </div>
+              <div class="form-group">
+                <label for="f-locatif">Immobilier locatif</label>
+                <input type="number" id="f-locatif" placeholder="0" value="800000">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="f-immo-pro">Immobilier professionnel</label>
+              <input type="number" id="f-immo-pro" placeholder="0" value="400000">
+            </div>
+          </div>
+
+          <!-- Étape 4 : Objectifs -->
+          <div class="form-step" id="step-4">
+            <h4 style="font-family:'Inter',sans-serif;font-size:1rem;margin-bottom:20px;">4. Objectifs &amp; contraintes</h4>
+            <div class="form-group">
+              <label for="f-objectifs">Objectifs principaux (sélection multiple)</label>
+              <select id="f-objectifs" multiple style="min-height:120px;">
+                <option value="Préparation retraite" selected>Préparation retraite</option>
+                <option value="Transmission du patrimoine" selected>Transmission du patrimoine</option>
+                <option value="Cession d'entreprise">Cession d'entreprise</option>
+                <option value="Revenus réguliers">Revenus réguliers</option>
+                <option value="Protection du conjoint">Protection du conjoint</option>
+                <option value="Optimisation fiscale">Optimisation fiscale</option>
+                <option value="Diversification internationale">Diversification internationale</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f-notes">Notes complémentaires</label>
+              <textarea id="f-notes" rows="3" placeholder="Précisions sur la situation ou les attentes du client…">Souhait de préparer la transmission aux trois enfants d'ici 10 ans. Intérêt pour l'ISR.</textarea>
+            </div>
+          </div>
+
+          <div class="form-nav">
+            <button class="btn btn-outline" style="border-color:#ddd;color:var(--text-body);" onclick="prevStep()" id="btn-prev" disabled>← Précédent</button>
+            <button class="btn btn-gold" onclick="nextStep()" id="btn-next">Suivant →</button>
+          </div>
+        </div>
+
+        <!-- Synthèse (apparaît après validation) -->
+        <div class="synthese-card" id="synthese-result" style="display:none;">
+          <h3>Synthèse patrimoniale</h3>
+          <div id="synthese-content"></div>
+        </div>
+      </div>
+
+      <!-- ═══ PANEL B : DASHBOARD ═══ -->
+      <div class="demo-panel" id="panel-dashboard">
+        <div class="dashboard-grid" id="kpi-container">
+          <div class="kpi-card">
+            <div class="kpi-label">Patrimoine total</div>
+            <div class="kpi-value" id="kpi-total">6 900 000 €</div>
+            <div class="kpi-sub">Financier + Immobilier</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Part financière</div>
+            <div class="kpi-value" id="kpi-fin">61%</div>
+            <div class="kpi-sub" id="kpi-fin-val">4 200 000 €</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Part illiquide</div>
+            <div class="kpi-value" id="kpi-illiq">49%</div>
+            <div class="kpi-sub">Immobilier + PE</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Part ISR estimée</div>
+            <div class="kpi-value" id="kpi-isr">18%</div>
+            <div class="kpi-sub">Actions ESG + Fonds labellisés</div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card">
+            <h4>Répartition par classe d'actifs</h4>
+            <canvas id="chart-donut" width="400" height="300"></canvas>
+          </div>
+          <div class="chart-card">
+            <h4>Évolution projetée du patrimoine (5 ans)</h4>
+            <canvas id="chart-line" width="400" height="300"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PANEL C : GOUVERNANCE ═══ -->
+      <div class="demo-panel" id="panel-gouvernance">
+        <div class="chart-card">
+          <h4>Conseil de famille — Décisions &amp; Gouvernance</h4>
+          <div class="dashboard-grid mb-24" id="gov-kpis">
+            <!-- rempli par JS -->
+          </div>
+          <div class="data-table-wrapper">
+            <table class="data-table" id="gov-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Décision</th>
+                  <th>Type</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="gov-tbody"></tbody>
+            </table>
+          </div>
+          <div class="add-form">
+            <h4>Ajouter une décision</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="gov-date">Date</label>
+                <input type="date" id="gov-date" value="2026-03-15">
+              </div>
+              <div class="form-group">
+                <label for="gov-titre">Titre</label>
+                <input type="text" id="gov-titre" placeholder="Ex: Donation aux enfants">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="gov-type">Type</label>
+                <select id="gov-type">
+                  <option>Donation</option>
+                  <option>Cession</option>
+                  <option>Investissement</option>
+                  <option>Restructuration</option>
+                  <option>Assurance</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="gov-statut">Statut</label>
+                <select id="gov-statut">
+                  <option>En cours</option>
+                  <option>Validé</option>
+                  <option>Reporté</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-gold" onclick="addDecision()">Ajouter</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PANEL D : MINI-CRM ═══ -->
+      <div class="demo-panel" id="panel-crm">
+        <div class="chart-card">
+          <h4>Pipeline Prospects</h4>
+          <div class="filter-buttons" id="crm-filters">
+            <button class="filter-btn active" onclick="filterCRM('all')">Tous</button>
+            <button class="filter-btn" onclick="filterCRM('Découverte')">Découverte</button>
+            <button class="filter-btn" onclick="filterCRM('Audit')">Audit</button>
+            <button class="filter-btn" onclick="filterCRM('Proposition')">Proposition</button>
+            <button class="filter-btn" onclick="filterCRM('Signature')">Signature</button>
+          </div>
+          <div class="data-table-wrapper">
+            <table class="data-table" id="crm-table">
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>Type</th>
+                  <th>Stade</th>
+                  <th>Montant estimé</th>
+                  <th>Prochaine action</th>
+                </tr>
+              </thead>
+              <tbody id="crm-tbody"></tbody>
+            </table>
+          </div>
+          <div class="add-form">
+            <h4>Ajouter un prospect</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="crm-nom">Nom</label>
+                <input type="text" id="crm-nom" placeholder="M. et Mme Martin">
+              </div>
+              <div class="form-group">
+                <label for="crm-type">Type de client</label>
+                <select id="crm-type">
+                  <option>Famille</option>
+                  <option>Dirigeant</option>
+                  <option>Investisseur</option>
+                  <option>Expatrié</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="crm-stade">Stade</label>
+                <select id="crm-stade">
+                  <option>Découverte</option>
+                  <option>Audit</option>
+                  <option>Proposition</option>
+                  <option>Signature</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="crm-montant">Montant estimé (€)</label>
+                <input type="number" id="crm-montant" placeholder="1000000">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="crm-action">Prochaine action</label>
+              <input type="text" id="crm-action" placeholder="Rendez-vous initial le...">
+            </div>
+            <button class="btn btn-gold" onclick="addProspect()">Ajouter</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PANEL E : REPORTING ═══ -->
+      <div class="demo-panel" id="panel-reporting">
+        <div class="chart-card text-center">
+          <h4>Génération d'un reporting client</h4>
+          <p style="margin-bottom:24px;color:var(--gray-dark);">Générez un document de synthèse patrimoniale prêt à imprimer, reprenant les données saisies dans le formulaire d'onboarding.</p>
+          <button class="btn btn-gold" onclick="openReporting()" style="font-size:1rem;padding:16px 40px;">Générer un reporting client</button>
+        </div>
+      </div>
+
+      <!-- ═══ PANEL F : MACRO & MARCHÉS ═══ -->
+      <div class="demo-panel" id="panel-macro">
+        <div class="macro-layout">
+
+          <!-- Bloc A : Indicateurs de marché -->
+          <div class="chart-card mb-24">
+            <h4>Indicateurs de marché <span style="font-weight:400;font-size:0.8rem;color:var(--gray-medium);">(données fictives)</span></h4>
+            <p style="font-size:0.9rem;color:var(--gray-dark);margin-bottom:24px;">Vue synthétique de quelques repères de marché suivis dans un contexte de gestion de patrimoine.</p>
+            <div class="macro-indicators-grid" id="macro-indicators">
+              <!-- Rempli par JS -->
+            </div>
+          </div>
+
+          <!-- Bloc B : News macro & Private credit -->
+          <div class="chart-card mb-24">
+            <h4>News macro &amp; private credit du mois</h4>
+            <p style="font-size:0.9rem;color:var(--gray-dark);margin-bottom:24px;">Exemples de sujets que je suis régulièrement : politique monétaire des banques centrales, inflation, géopolitique, private credit, marchés actions et taux.</p>
+            <div class="macro-news-grid" id="macro-news">
+              <!-- Rempli par JS -->
+            </div>
+          </div>
+
+          <!-- Bloc C : Focus du mois — Private credit -->
+          <div class="macro-focus-card">
+            <div class="macro-focus-badge">Focus du mois</div>
+            <h4 style="font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--white);margin-bottom:16px;">Private credit &amp; fonds fermés</h4>
+            <p style="color:rgba(255,255,255,0.82);line-height:1.85;margin-bottom:20px;">Le private credit occupe une place croissante dans les allocations patrimoniales. Toutefois, la gestion de la liquidité de ces fonds constitue un enjeu majeur pour les clients privés : les fenêtres de rachat sont limitées, les périodes de lock-up peuvent dépasser cinq ans, et certains gérants ont récemment suspendu les rachats pour protéger la valeur liquidative. Comprendre ces mécanismes est essentiel pour conseiller efficacement.</p>
+            <ul class="macro-focus-bullets">
+              <li><strong>Diversification &amp; décorrélation</strong> — Le private credit offre un rendement attractif (souvent supérieur au high yield coté) et une faible corrélation avec les marchés publics, ce qui en fait un levier pertinent dans une allocation patrimoniale diversifiée.</li>
+              <li><strong>Risque de liquidité</strong> — Les investisseurs privés doivent être sensibilisés au caractère illiquide de ces fonds : gates, queues de rachat, et valorisations trimestrielles imposent une vision de long terme et une gestion rigoureuse du cash-flow global du patrimoine.</li>
+              <li><strong>Sélection &amp; transparence</strong> — Le choix du gérant est déterminant : qualité de l'underwriting, historique de défauts, transparence du reporting et alignement des intérêts (co-investissement) sont les critères clés à analyser pour chaque fonds proposé au client.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PROFIL & PARCOURS
+       ═══════════════════════════════════════════ -->
+  <section class="section" id="profil">
+    <div class="container">
+      <h2 class="section-title reveal">Profil &amp; Parcours</h2>
+      <div class="gold-line reveal"></div>
+      <p class="section-subtitle reveal">Un parcours orienté finance, data et pédagogie — prêt pour le family office.</p>
+
+      <div class="profil-grid reveal">
+        <!-- Sidebar -->
+        <aside class="profil-sidebar">
+          <div class="profil-card">
+            <div class="profil-avatar">
+              <img src="images/photo-candidat.jpg" alt="Photo du candidat" onerror="this.parentElement.innerHTML='<div class=img-placeholder>Photo</div>'">
+            </div>
+            <h3>Simon ANDERSON</h3>
+            <span class="role">Candidat alternance — Family Office</span>
+            <ul class="profil-links">
+              <li><a href="mailto:anderson.simon69@icloud.com">✉️ anderson.simon69@icloud.com</a></li>
+              <li><a href="tel:0785050121">📞 07 85 05 01 21</a></li>
+              <li><a href="https://linkedin.com/in/" target="_blank" rel="noopener">🔗 LinkedIn</a></li>
+            </ul>
+            <ul class="profil-bullet">
+              <li>Passionné par l'ingénierie patrimoniale</li>
+              <li>Esprit entrepreneurial &amp; product-oriented</li>
+              <li>Maîtrise des outils data &amp; finance</li>
+              <li>Rigueur, synthèse, pédagogie</li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Contenu principal -->
+        <div class="profil-main">
+          <!-- Formation -->
+          <div class="parcours-block">
+            <h3>Formation</h3>
+            <div class="exp-card">
+              <div class="exp-thumb">
+                <img src="images/photo-universite.jpg" alt="IAE Lyon 3" onerror="this.parentElement.innerHTML='<div class=img-placeholder style=font-size:0.6rem>Univ.</div>'">
+              </div>
+              <div class="exp-content">
+                <h4>Master Gestion de Patrimoine <span style="font-weight:400;font-size:0.88rem;">— en alternance</span></h4>
+                <div class="meta">IAE Université Jean-Moulin Lyon 3 — 2026-2028</div>
+                <p>Rythme d'alternance : 1 semaine école / 3 semaines entreprise. Ingénierie patrimoniale, analyse des marchés, produits d'investissement (assurance-vie, épargne, prévoyance). Techniques de découverte patrimoniale, expertises juridiques/fiscales, conformité bancaire.</p>
+              </div>
+            </div>
+            <div class="exp-card">
+              <div class="exp-thumb">
+                <img src="images/photo-universite.jpg" alt="IAE Lyon 3" onerror="this.parentElement.innerHTML='<div class=img-placeholder style=font-size:0.6rem>Univ.</div>'">
+              </div>
+              <div class="exp-content">
+                <h4>Licence Gestion &amp; Management — Audit &amp; Finance</h4>
+                <div class="meta">IAE Université Jean-Moulin Lyon 3 — 2025-2026</div>
+                <p>Analyse financière (indicateurs &amp; ratios), décisions d'investissement, tableaux d'emprunt. Plan de financement, budget de trésorerie, contrôle de gestion, environnement bancaire et financier. Droit des sociétés (SA, SAS, SARL, Holding).</p>
+              </div>
+            </div>
+            <div class="exp-card">
+              <div class="exp-thumb">
+                <img src="images/photo-bts.jpg" alt="Sainte-Marie Lyon" onerror="this.parentElement.innerHTML='<div class=img-placeholder style=font-size:0.6rem>BTS</div>'">
+              </div>
+              <div class="exp-content">
+                <h4>BTS Comptabilité &amp; Gestion</h4>
+                <div class="meta">Sainte-Marie Lyon — 2023-2025</div>
+                <p>Analyse financière (SIG, CAF, retraitements), comptabilité générale, gestion budgétaire. Traitement et contrôle des opérations comptables, fiscales et sociales, droit des contrats.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expériences -->
+          <div class="parcours-block">
+            <h3>Expériences</h3>
+            <div class="exp-card">
+              <div class="exp-thumb">
+                <img src="images/photo-stage-1.jpg" alt="Crédit Agricole Banque Privée" onerror="this.parentElement.innerHTML='<div class=img-placeholder style=font-size:0.6rem>CABP</div>'">
+              </div>
+              <div class="exp-content">
+                <h4>Banquier privé <span style="font-weight:400;font-size:0.88rem;">— stage à venir</span></h4>
+                <div class="meta">Crédit Agricole Banque Privée — 05/2026 → 07/2026</div>
+                <p>Suivi commercial et souscription : préparation rendez-vous pour portefeuilles &gt;&nbsp;500&nbsp;k€, synthèses patrimoniales. Relais administratif : mise à jour informations clients, suivi portefeuille 120 groupes familiaux. Due diligence et conformité : vérifications KYC, traitement flux (+40 dossiers).</p>
+              </div>
+            </div>
+            <div class="exp-card">
+              <div class="exp-thumb">
+                <img src="images/photo-stage-2.jpg" alt="Cellance" onerror="this.parentElement.innerHTML='<div class=img-placeholder style=font-size:0.6rem>Cellance</div>'">
+              </div>
+              <div class="exp-content">
+                <h4>Consultant en stratégies</h4>
+                <div class="meta">Cellance — 06/2024 → 08/2024</div>
+                <p>Gestion et optimisation de bases clients (Sellsy, Anaba) +&nbsp;de&nbsp;10&nbsp;000 clients : mise à jour, segmentation, ciblage. Appui à l'organisation de séminaires ; prospection B2B (cold calling 50 appels/jour, qualification, suivi). Exploitation d'Excel pour analyses et reportings opérationnels (budget et dépenses).</p>
+              </div>
+            </div>
+            <div class="exp-card">
+              <div class="exp-thumb">
+                <img src="images/photo-bocuse.jpg" alt="Paul Bocuse" onerror="this.parentElement.innerHTML='<div class=img-placeholder style=font-size:0.6rem>Bocuse</div>'">
+              </div>
+              <div class="exp-content">
+                <h4>Serveur — Restaurants &amp; Brasseries Paul Bocuse</h4>
+                <div class="meta">Fond Rose, L'OUEST, L'EST — 05/2024 → présent</div>
+                <p>Service en salle : gestion de 300 couverts/service en environnement haut de gamme. Développement d'une forte rigueur, capacité de travail et compétence relationnelle face à une clientèle exigeante.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compétences techniques -->
+          <div class="parcours-block">
+            <h3>Compétences</h3>
+            <div class="skills-grid">
+              <div class="skill-category">
+                <h4>Finance &amp; Patrimoine</h4>
+                <div class="skill-tags">
+                  <span class="skill-tag">Gestion de patrimoine</span>
+                  <span class="skill-tag">Ingénierie patrimoniale</span>
+                  <span class="skill-tag">Finance de marché</span>
+                  <span class="skill-tag">Private Equity</span>
+                  <span class="skill-tag">Produits structurés</span>
+                  <span class="skill-tag">Allocation d'actifs</span>
+                  <span class="skill-tag">Fiscalité</span>
+                </div>
+              </div>
+              <div class="skill-category">
+                <h4>Outils &amp; Tech</h4>
+                <div class="skill-tags">
+                  <span class="skill-tag">Excel / VBA</span>
+                  <span class="skill-tag">Python</span>
+                  <span class="skill-tag">HTML / CSS / JS</span>
+                  <span class="skill-tag">Bloomberg</span>
+                  <span class="skill-tag">Power BI</span>
+                  <span class="skill-tag">Macro / Automatisation</span>
+                  <span class="skill-tag">IA &amp; création site web (Claude avancé)</span>
+                </div>
+              </div>
+              <div class="skill-category">
+                <h4>Savoir-être</h4>
+                <div class="skill-tags">
+                  <span class="skill-tag">Rigueur</span>
+                  <span class="skill-tag">Esprit de synthèse</span>
+                  <span class="skill-tag">Pédagogie</span>
+                  <span class="skill-tag">Esprit entrepreneurial</span>
+                  <span class="skill-tag">Travail en équipe</span>
+                  <span class="skill-tag">Curiosité</span>
+                </div>
+              </div>
+              <div class="skill-category">
+                <h4>Langues</h4>
+                <div class="skill-tags">
+                  <span class="skill-tag">Anglais : courant (TOEIC 940/990)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Associations -->
+          <div class="parcours-block">
+            <h3>Associations</h3>
+            <div class="skills-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+              <div class="exp-card" style="flex-direction:column;">
+                <div class="exp-content">
+                  <h4>💼 Association Place des Investisseurs</h4>
+                  <div class="meta">2022 → présent</div>
+                  <p>Participation aux AGO Air Liquide, LVMH… Conférence AMF, échanges avec des professionnels de la finance.</p>
+                </div>
+              </div>
+              <div class="exp-card" style="flex-direction:column;">
+                <div class="exp-content">
+                  <h4>❤️ Bénévolat Restos du Cœur</h4>
+                  <div class="meta">2023 — 2024</div>
+                  <p>Collectes alimentaires : logistique stand, sensibilisation donateurs.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       MÉTHODOLOGIE & VALEUR AJOUTÉE
+       ═══════════════════════════════════════════ -->
+  <section class="section section-dark" id="methodologie">
+    <div class="container">
+      <h2 class="section-title reveal">Méthodologie &amp; Valeur ajoutée</h2>
+      <div class="gold-line reveal"></div>
+
+      <div class="methodo-narrative reveal">
+        <p>Ce site a été conçu en amont de ma candidature chez Rhétorès Finance. L'objectif : démontrer ma compréhension du métier de family office, ma capacité à transformer des données patrimoniales en outils visuels clairs, et ma rigueur dans la présentation d'informations à haute valeur ajoutée. Chaque module a été pensé pour répondre à un besoin concret : gagner du temps sur la collecte d'informations, standardiser les reportings, améliorer la pédagogie client et structurer le suivi de la gouvernance familiale.</p>
+      </div>
+
+      <div class="usecases-grid reveal">
+        <div class="usecase-card">
+          <div class="usecase-num">1</div>
+          <h4>Pré‑audit patrimonial</h4>
+          <p>Collecter et structurer les informations clés du patrimoine d'un client avant le premier rendez-vous, pour arriver préparé et maximiser le temps d'échange.</p>
+        </div>
+        <div class="usecase-card">
+          <div class="usecase-num">2</div>
+          <h4>Reporting synthétique</h4>
+          <p>Générer rapidement un reporting consolidé pour préparer un conseil de famille : répartition, évolution, points d'attention — le tout dans un format imprimable.</p>
+        </div>
+        <div class="usecase-card">
+          <div class="usecase-num">3</div>
+          <h4>Pipeline commercial</h4>
+          <p>Suivre les opportunités, visualiser l'avancement des prospects dans le cycle de vente et prioriser les actions commerciales pour l'équipe.</p>
+        </div>
+        <div class="usecase-card">
+          <div class="usecase-num">4</div>
+          <h4>Support pédagogique</h4>
+          <p>Utiliser les graphiques et indicateurs en rendez-vous pour expliquer la stratégie patrimoniale au client : plus visuel, plus clair, plus impactant.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CONTACT & CTA
+       ═══════════════════════════════════════════ -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title reveal">Rejoindre Rhétorès en alternance</h2>
+      <div class="gold-line reveal"></div>
+
+      <div class="contact-inner reveal">
+        <p>Motivé, rigoureux et passionné par la gestion de patrimoine, je souhaite mettre mes compétences au service de Rhétorès Finance en tant qu'assistant Family Office en alternance.</p>
+
+        <div class="contact-buttons">
+          <!-- TODO: Lien vers le vrai PDF du CV -->
+          <a href="cv-simon-anderson.pdf" class="btn btn-gold" download>Télécharger le CV</a>
+          <a href="mailto:anderson.simon69@icloud.com?subject=Candidature%20Assistant%20Family%20Office%20Rh%C3%A9tores&body=Bonjour%20Simon%2C%0A%0A" class="btn btn-outline" style="border-color:var(--blue-dark);color:var(--blue-dark);">M'écrire</a>
+        </div>
+
+        <div class="contact-form">
+          <h4>Envoyer un message</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-nom">Nom</label>
+              <input type="text" id="c-nom" placeholder="Votre nom">
+            </div>
+            <div class="form-group">
+              <label for="c-email">Email</label>
+              <input type="email" id="c-email" placeholder="votre@email.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" rows="4" placeholder="Votre message…"></textarea>
+          </div>
+          <!-- TODO: Remplacer l'email ci-dessous par le vrai -->
+          <button class="btn btn-gold" onclick="sendContact()" style="width:100%;justify-content:center;">Envoyer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <p>© 2026 — Site démonstrateur conçu pour <a href="https://www.rhetores.fr" target="_blank" rel="noopener">Rhétorès Finance</a>. Données fictives à titre illustratif.</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       MODAL REPORTING
+       ═══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="reportModal">
+    <div class="modal-content" id="reportContent">
+      <button class="modal-close no-print" onclick="closeReporting()" aria-label="Fermer">×</button>
+      <div id="reportBody"></div>
+      <div class="text-center mt-24 no-print">
+        <button class="btn btn-gold" onclick="window.print()">Imprimer / Export PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dark mode toggle -->
+  <button class="dark-toggle no-print" onclick="toggleDark()" aria-label="Basculer mode sombre">☾</button>
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+       ═══════════════════════════════════════════ -->
+  <script>
+    /* ═══════════════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════════════ */
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+      document.querySelector('.burger').classList.toggle('active');
+    }
+    function closeMenu() {
+      document.getElementById('navLinks').classList.remove('open');
+      document.querySelector('.burger').classList.remove('active');
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* ═══════════════════════════════════════════
+       SCROLL ANIMATIONS (IntersectionObserver)
+       ═══════════════════════════════════════════ */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ═══════════════════════════════════════════
+       DARK MODE
+       ═══════════════════════════════════════════ */
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+      const btn = document.querySelector('.dark-toggle');
+      btn.textContent = document.body.classList.contains('dark') ? '☀' : '☾';
+    }
+
+    /* ═══════════════════════════════════════════
+       DEMO TABS
+       ═══════════════════════════════════════════ */
+    function switchTab(id) {
+      document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.demo-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      // Highlight tab
+      const tabs = document.querySelectorAll('.demo-tab');
+      const names = ['onboarding', 'dashboard', 'gouvernance', 'crm', 'reporting', 'macro'];
+      tabs[names.indexOf(id)].classList.add('active');
+      // Re-draw charts when switching to dashboard
+      if (id === 'dashboard') {
+        setTimeout(() => {
+          drawDonut();
+          drawLine();
+        }, 100);
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       FORMULAIRE MULTI-ÉTAPES
+       ═══════════════════════════════════════════ */
+    let currentStep = 1;
+    const totalSteps = 4;
+
+    function updateSteps() {
+      for (let i = 1; i <= totalSteps; i++) {
+        const step = document.getElementById('step-' + i);
+        const ind = document.getElementById('si-' + i);
+        step.classList.toggle('active', i === currentStep);
+        ind.className = 'step-ind';
+        if (i < currentStep) ind.classList.add('done');
+        if (i === currentStep) ind.classList.add('current');
+      }
+      document.getElementById('btn-prev').disabled = currentStep === 1;
+      document.getElementById('btn-next').textContent = currentStep === totalSteps ? 'Générer la synthèse' : 'Suivant →';
+    }
+
+    function nextStep() {
+      if (currentStep < totalSteps) {
+        currentStep++;
+        updateSteps();
+      } else {
+        generateSynthese();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        updateSteps();
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       COLLECTE DES DONNÉES DU FORMULAIRE
+       ═══════════════════════════════════════════ */
+    function collectFormData() {
+      const val = id => parseFloat(document.getElementById(id).value) || 0;
+      const txt = id => document.getElementById(id).value;
+
+      const financier = {
+        liquidites: val('f-liquidites'),
+        obligations: val('f-obligations'),
+        actions: val('f-actions'),
+        fonds: val('f-fonds'),
+        pe: val('f-pe'),
+        structures: val('f-structures'),
+        crypto: val('f-crypto'),
+        av: val('f-av')
+      };
+
+      const immobilier = {
+        rp: val('f-rp'),
+        locatif: val('f-locatif'),
+        pro: val('f-immo-pro')
+      };
+
+      const totalFin = Object.values(financier).reduce((a, b) => a + b, 0);
+      const totalImmo = Object.values(immobilier).reduce((a, b) => a + b, 0);
+      const total = totalFin + totalImmo;
+
+      // Objectifs multiples
+      const objSelect = document.getElementById('f-objectifs');
+      const objectifs = Array.from(objSelect.selectedOptions).map(o => o.value);
+
+      return {
+        nom: txt('f-nom'),
+        age: val('f-age'),
+        situation: txt('f-situation'),
+        horizon: txt('f-horizon'),
+        risque: txt('f-risque'),
+        financier, immobilier,
+        totalFin, totalImmo, total,
+        objectifs,
+        notes: txt('f-notes')
+      };
+    }
+
+    /* ═══════════════════════════════════════════
+       GÉNÉRATION DE LA SYNTHÈSE
+       ═══════════════════════════════════════════ */
+    function generateSynthese() {
+      const d = collectFormData();
+      const fmt = n => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+      const pct = (v, t) => t > 0 ? ((v / t) * 100).toFixed(1) + '%' : '0%';
+
+      const illiquide = d.immobilier.rp + d.immobilier.locatif + d.immobilier.pro + d.financier.pe;
+      const partISR = d.financier.actions * 0.3 + d.financier.fonds * 0.25; // estimation
+
+      let html = `
+        <p><strong>Client :</strong> ${d.nom} — ${d.age} ans — ${d.situation}</p>
+        <p><strong>Horizon de placement :</strong> ${d.horizon} — <strong>Profil de risque :</strong> ${d.risque}</p>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.15);margin:16px 0;">
+        <p><strong>Patrimoine total :</strong> ${fmt(d.total)}</p>
+        <p>• Financier : ${fmt(d.totalFin)} (${pct(d.totalFin, d.total)})</p>
+        <p>• Immobilier : ${fmt(d.totalImmo)} (${pct(d.totalImmo, d.total)})</p>
+        <p>• Part illiquide : ${pct(illiquide, d.total)} — Part ISR estimée : ${pct(partISR, d.total)}</p>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.15);margin:16px 0;">
+        <p><strong>Objectifs :</strong> ${d.objectifs.join(', ') || 'Non renseigné'}</p>
+        <p><strong>Notes :</strong> ${d.notes || '—'}</p>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.15);margin:16px 0;">
+        <p style="font-style:italic;opacity:0.7;">
+          Profil ${d.risque.toLowerCase()} sur horizon ${d.horizon.toLowerCase()}.
+          ${d.financier.pe + d.financier.structures > d.total * 0.2 ? 'Exposition significative aux actifs alternatifs — cohérent pour un profil averti.' : 'Allocation relativement classique — possibilité de diversification vers les actifs alternatifs.'}
+          ${d.financier.crypto > d.total * 0.05 ? ' Exposition crypto notable : à suivre de près.' : ''}
+        </p>
+      `;
+
+      document.getElementById('synthese-content').innerHTML = html;
+      document.getElementById('synthese-result').style.display = 'block';
+      document.getElementById('synthese-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Met à jour le dashboard
+      updateDashboard(d);
+    }
+
+    /* ═══════════════════════════════════════════
+       DASHBOARD — KPI & GRAPHIQUES
+       ═══════════════════════════════════════════ */
+    let dashboardData = null;
+
+    function updateDashboard(d) {
+      dashboardData = d;
+      const fmt = n => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(n) + ' €';
+      const pct = (v, t) => t > 0 ? Math.round((v / t) * 100) + '%' : '0%';
+
+      const illiquide = d.immobilier.rp + d.immobilier.locatif + d.immobilier.pro + d.financier.pe;
+      const partISR = d.financier.actions * 0.3 + d.financier.fonds * 0.25;
+
+      document.getElementById('kpi-total').textContent = fmt(d.total);
+      document.getElementById('kpi-fin').textContent = pct(d.totalFin, d.total);
+      document.getElementById('kpi-fin-val').textContent = fmt(d.totalFin);
+      document.getElementById('kpi-illiq').textContent = pct(illiquide, d.total);
+      document.getElementById('kpi-isr').textContent = pct(partISR, d.total);
+    }
+
+    /** Graphique donut — répartition par classe d'actifs */
+    function drawDonut() {
+      const canvas = document.getElementById('chart-donut');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = rect.width - 56;
+      const h = 280;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const d = dashboardData || getDefaultData();
+      const items = [
+        { label: 'Liquidités', value: d.financier.liquidites, color: '#4FC3F7' },
+        { label: 'Obligations', value: d.financier.obligations, color: '#81C784' },
+        { label: 'Actions', value: d.financier.actions, color: '#FFB74D' },
+        { label: 'Fonds', value: d.financier.fonds, color: '#BA68C8' },
+        { label: 'Private Equity', value: d.financier.pe, color: '#E57373' },
+        { label: 'Structurés', value: d.financier.structures, color: '#4DB6AC' },
+        { label: 'Crypto', value: d.financier.crypto, color: '#FFF176' },
+        { label: 'Assurance-vie', value: d.financier.av, color: '#7986CB' },
+        { label: 'Immobilier RP', value: d.immobilier.rp, color: '#A1887F' },
+        { label: 'Immo locatif', value: d.immobilier.locatif, color: '#90A4AE' },
+        { label: 'Immo pro', value: d.immobilier.pro, color: '#F48FB1' },
+      ].filter(i => i.value > 0);
+
+      const total = items.reduce((s, i) => s + i.value, 0);
+      if (total === 0) return;
+
+      const cx = w * 0.35;
+      const cy = h / 2;
+      const r = Math.min(cx - 20, cy - 20);
+      const ir = r * 0.55;
+
+      let angle = -Math.PI / 2;
+      items.forEach(item => {
+        const slice = (item.value / total) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, angle, angle + slice);
+        ctx.closePath();
+        ctx.fillStyle = item.color;
+        ctx.fill();
+        angle += slice;
+      });
+
+      // Inner circle (donut hole)
+      ctx.beginPath();
+      ctx.arc(cx, cy, ir, 0, Math.PI * 2);
+      const isDark = document.body.classList.contains('dark');
+      ctx.fillStyle = isDark ? '#1A2A3D' : '#FFFFFF';
+      ctx.fill();
+
+      // Center text
+      ctx.fillStyle = isDark ? '#E0E0E0' : '#0B1D3A';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(new Intl.NumberFormat('fr-FR', { notation: 'compact', maximumFractionDigits: 1 }).format(total) + ' €', cx, cy + 5);
+
+      // Legend
+      const legendX = w * 0.68;
+      let legendY = 16;
+      ctx.textAlign = 'left';
+      ctx.font = '11px Inter, sans-serif';
+      items.forEach(item => {
+        if (legendY > h - 10) return;
+        ctx.fillStyle = item.color;
+        ctx.fillRect(legendX, legendY, 10, 10);
+        ctx.fillStyle = isDark ? '#C8C8C8' : '#3A3A3A';
+        const pctStr = Math.round((item.value / total) * 100) + '%';
+        ctx.fillText(`${item.label} (${pctStr})`, legendX + 16, legendY + 9);
+        legendY += 20;
+      });
+    }
+
+    /** Graphique courbe — évolution projetée sur 5 ans */
+    function drawLine() {
+      const canvas = document.getElementById('chart-line');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = rect.width - 56;
+      const h = 280;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const d = dashboardData || getDefaultData();
+      const base = d.total || 6900000;
+      // Simulation simple : croissance annuelle selon profil de risque
+      const rates = { 'Prudent': 0.025, 'Équilibré': 0.04, 'Dynamique': 0.06, 'Offensif': 0.08 };
+      const rate = rates[d.risque] || 0.04;
+      const years = [0, 1, 2, 3, 4, 5];
+      const values = years.map(y => base * Math.pow(1 + rate, y));
+      const maxVal = Math.max(...values) * 1.1;
+      const minVal = Math.min(...values) * 0.9;
+
+      const padL = 80, padR = 30, padT = 20, padB = 40;
+      const chartW = w - padL - padR;
+      const chartH = h - padT - padB;
+
+      const isDark = document.body.classList.contains('dark');
+      const textColor = isDark ? '#C8C8C8' : '#6B6966';
+
+      // Grid
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (chartH / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + chartW, y);
+        ctx.stroke();
+        const valLabel = maxVal - (maxVal - minVal) * (i / 4);
+        ctx.fillStyle = textColor;
+        ctx.font = '10px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(new Intl.NumberFormat('fr-FR', { notation: 'compact', maximumFractionDigits: 1 }).format(valLabel) + ' €', padL - 10, y + 4);
+      }
+
+      // X labels
+      ctx.textAlign = 'center';
+      ctx.fillStyle = textColor;
+      years.forEach((y, i) => {
+        const x = padL + (chartW / (years.length - 1)) * i;
+        ctx.fillText('A+' + y, x, h - 10);
+      });
+
+      // Line
+      ctx.beginPath();
+      values.forEach((v, i) => {
+        const x = padL + (chartW / (years.length - 1)) * i;
+        const y = padT + chartH - ((v - minVal) / (maxVal - minVal)) * chartH;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = '#C5A258';
+      ctx.lineWidth = 3;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      // Area fill
+      const lastX = padL + chartW;
+      const bottomY = padT + chartH;
+      ctx.lineTo(lastX, bottomY);
+      ctx.lineTo(padL, bottomY);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, padT, 0, bottomY);
+      grad.addColorStop(0, 'rgba(197,162,88,0.25)');
+      grad.addColorStop(1, 'rgba(197,162,88,0.02)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Dots
+      values.forEach((v, i) => {
+        const x = padL + (chartW / (years.length - 1)) * i;
+        const y = padT + chartH - ((v - minVal) / (maxVal - minVal)) * chartH;
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#C5A258';
+        ctx.fill();
+        ctx.strokeStyle = isDark ? '#1A2A3D' : '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+    }
+
+    function getDefaultData() {
+      return {
+        financier: { liquidites: 350000, obligations: 500000, actions: 800000, fonds: 400000, pe: 600000, structures: 250000, crypto: 100000, av: 1200000 },
+        immobilier: { rp: 1500000, locatif: 800000, pro: 400000 },
+        totalFin: 4200000, totalImmo: 2700000, total: 6900000,
+        risque: 'Équilibré'
+      };
+    }
+
+    /* ═══════════════════════════════════════════
+       GOUVERNANCE — DÉCISIONS
+       ═══════════════════════════════════════════ */
+    let decisions = [
+      { date: '2026-01-15', titre: 'Donation de parts SCI aux enfants', type: 'Donation', statut: 'Validé' },
+      { date: '2026-02-20', titre: 'Investissement fonds PE Growth III', type: 'Investissement', statut: 'En cours' },
+      { date: '2026-03-10', titre: 'Cession partielle portefeuille actions', type: 'Cession', statut: 'Reporté' },
+      { date: '2026-04-01', titre: 'Souscription contrat AV Luxembourg', type: 'Assurance', statut: 'En cours' },
+      { date: '2026-06-15', titre: 'Restructuration holding familiale', type: 'Restructuration', statut: 'En cours' },
+    ];
+
+    function renderDecisions() {
+      const tbody = document.getElementById('gov-tbody');
+      const badgeClass = { 'Validé': 'badge-green', 'En cours': 'badge-orange', 'Reporté': 'badge-gray' };
+      tbody.innerHTML = decisions.map(d => `
+        <tr>
+          <td>${new Date(d.date).toLocaleDateString('fr-FR')}</td>
+          <td>${d.titre}</td>
+          <td>${d.type}</td>
+          <td><span class="badge ${badgeClass[d.statut] || 'badge-blue'}">${d.statut}</span></td>
+        </tr>
+      `).join('');
+
+      // KPIs
+      const statuts = {};
+      decisions.forEach(d => { statuts[d.statut] = (statuts[d.statut] || 0) + 1; });
+      const upcoming = decisions.filter(d => new Date(d.date) >= new Date()).sort((a, b) => new Date(a.date) - new Date(b.date));
+      const nextDate = upcoming.length > 0 ? new Date(upcoming[0].date).toLocaleDateString('fr-FR') : '—';
+
+      document.getElementById('gov-kpis').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Total décisions</div><div class="kpi-value">${decisions.length}</div></div>
+        <div class="kpi-card"><div class="kpi-label">En cours</div><div class="kpi-value">${statuts['En cours'] || 0}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Validées</div><div class="kpi-value">${statuts['Validé'] || 0}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Prochaine échéance</div><div class="kpi-value" style="font-size:1.2rem;">${nextDate}</div></div>
+      `;
+    }
+
+    function addDecision() {
+      const date = document.getElementById('gov-date').value;
+      const titre = document.getElementById('gov-titre').value.trim();
+      const type = document.getElementById('gov-type').value;
+      const statut = document.getElementById('gov-statut').value;
+      if (!titre) return;
+      decisions.push({ date, titre, type, statut });
+      renderDecisions();
+      document.getElementById('gov-titre').value = '';
+    }
+
+    /* ═══════════════════════════════════════════
+       MINI-CRM — PROSPECTS
+       ═══════════════════════════════════════════ */
+    let prospects = [
+      { nom: 'Famille de Villiers', type: 'Famille', stade: 'Proposition', montant: 4500000, action: 'Envoi lettre de mission' },
+      { nom: 'M. Laurent (CEO TechCorp)', type: 'Dirigeant', stade: 'Audit', montant: 8200000, action: 'RDV bilan patrimonial 22/03' },
+      { nom: 'Mme Chen', type: 'Expatrié', stade: 'Découverte', montant: 2100000, action: 'Premier appel 18/03' },
+      { nom: 'Famille Morel', type: 'Famille', stade: 'Signature', montant: 6700000, action: 'Signature mandat de gestion' },
+      { nom: 'M. et Mme Bertrand', type: 'Investisseur', stade: 'Découverte', montant: 3400000, action: 'Recommandation avocat fiscaliste' },
+    ];
+
+    let crmFilter = 'all';
+
+    function renderCRM() {
+      const tbody = document.getElementById('crm-tbody');
+      const fmt = n => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(n) + ' €';
+      const badgeClass = { 'Découverte': 'badge-blue', 'Audit': 'badge-orange', 'Proposition': 'badge-gray', 'Signature': 'badge-green' };
+      const filtered = crmFilter === 'all' ? prospects : prospects.filter(p => p.stade === crmFilter);
+
+      tbody.innerHTML = filtered.map(p => `
+        <tr>
+          <td><strong>${p.nom}</strong></td>
+          <td>${p.type}</td>
+          <td><span class="badge ${badgeClass[p.stade] || ''}">${p.stade}</span></td>
+          <td>${fmt(p.montant)}</td>
+          <td>${p.action}</td>
+        </tr>
+      `).join('');
+    }
+
+    function filterCRM(stade) {
+      crmFilter = stade;
+      document.querySelectorAll('#crm-filters .filter-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      renderCRM();
+    }
+
+    function addProspect() {
+      const nom = document.getElementById('crm-nom').value.trim();
+      const type = document.getElementById('crm-type').value;
+      const stade = document.getElementById('crm-stade').value;
+      const montant = parseFloat(document.getElementById('crm-montant').value) || 0;
+      const action = document.getElementById('crm-action').value.trim();
+      if (!nom) return;
+      prospects.push({ nom, type, stade, montant, action });
+      renderCRM();
+      document.getElementById('crm-nom').value = '';
+      document.getElementById('crm-montant').value = '';
+      document.getElementById('crm-action').value = '';
+    }
+
+    /* ═══════════════════════════════════════════
+       REPORTING — MODAL
+       ═══════════════════════════════════════════ */
+    function openReporting() {
+      const d = dashboardData || getDefaultData();
+      const nom = document.getElementById('f-nom').value || 'Famille Dupont';
+      const fmt = n => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(n) + ' €';
+      const pct = (v, t) => t > 0 ? Math.round((v / t) * 100) + '%' : '0%';
+      const illiquide = (d.immobilier ? d.immobilier.rp + d.immobilier.locatif + d.immobilier.pro : 2700000) + d.financier.pe;
+      const today = new Date().toLocaleDateString('fr-FR');
+
+      document.getElementById('reportBody').innerHTML = `
+        <div class="report-header">
+          <div>
+            <h2 style="margin-bottom:4px;">Reporting patrimonial</h2>
+            <p style="color:var(--gray-dark);font-size:0.85rem;">${nom} — ${today}</p>
+          </div>
+          <div style="text-align:right;">
+            <img src="images/logo-rhetores.png" alt="Logo Rhétorès" style="height:36px;" onerror="this.outerHTML='<span style=color:var(--gold);font-family:Playfair Display,serif;font-size:1.2rem;font-weight:700;>RHÉTORÈS</span>'">
+            <p style="color:var(--gray-dark);font-size:0.75rem;margin-top:4px;">Rhétorès Finance — Multi Family Office</p>
+          </div>
+        </div>
+
+        <div class="report-section">
+          <h3>Synthèse du patrimoine</h3>
+          <div class="report-kpi-row">
+            <div class="report-kpi"><strong>${fmt(d.total)}</strong><span>Patrimoine total</span></div>
+            <div class="report-kpi"><strong>${pct(d.totalFin, d.total)}</strong><span>Part financière</span></div>
+            <div class="report-kpi"><strong>${pct(illiquide, d.total)}</strong><span>Part illiquide</span></div>
+          </div>
+        </div>
+
+        <div class="report-section">
+          <h3>Détail du patrimoine financier</h3>
+          <table class="data-table" style="font-size:0.85rem;">
+            <tr><td>Liquidités</td><td style="text-align:right">${fmt(d.financier.liquidites)}</td><td style="text-align:right">${pct(d.financier.liquidites, d.total)}</td></tr>
+            <tr><td>Obligations / Fonds euros</td><td style="text-align:right">${fmt(d.financier.obligations)}</td><td style="text-align:right">${pct(d.financier.obligations, d.total)}</td></tr>
+            <tr><td>Actions / ETF</td><td style="text-align:right">${fmt(d.financier.actions)}</td><td style="text-align:right">${pct(d.financier.actions, d.total)}</td></tr>
+            <tr><td>Fonds diversifiés</td><td style="text-align:right">${fmt(d.financier.fonds)}</td><td style="text-align:right">${pct(d.financier.fonds, d.total)}</td></tr>
+            <tr><td>Private Equity</td><td style="text-align:right">${fmt(d.financier.pe)}</td><td style="text-align:right">${pct(d.financier.pe, d.total)}</td></tr>
+            <tr><td>Produits structurés</td><td style="text-align:right">${fmt(d.financier.structures)}</td><td style="text-align:right">${pct(d.financier.structures, d.total)}</td></tr>
+            <tr><td>Crypto-actifs</td><td style="text-align:right">${fmt(d.financier.crypto)}</td><td style="text-align:right">${pct(d.financier.crypto, d.total)}</td></tr>
+            <tr><td>Assurance-vie</td><td style="text-align:right">${fmt(d.financier.av)}</td><td style="text-align:right">${pct(d.financier.av, d.total)}</td></tr>
+          </table>
+        </div>
+
+        <div class="report-section">
+          <h3>Patrimoine immobilier</h3>
+          <table class="data-table" style="font-size:0.85rem;">
+            <tr><td>Résidence principale</td><td style="text-align:right">${fmt(d.immobilier.rp)}</td></tr>
+            <tr><td>Immobilier locatif</td><td style="text-align:right">${fmt(d.immobilier.locatif)}</td></tr>
+            <tr><td>Immobilier professionnel</td><td style="text-align:right">${fmt(d.immobilier.pro)}</td></tr>
+          </table>
+        </div>
+
+        <div class="report-section">
+          <h3>Prochaines étapes recommandées</h3>
+          <ul style="padding-left:20px;line-height:2;">
+            <li>Revue de l'allocation d'actifs au regard du profil de risque</li>
+            <li>Analyse des opportunités de transmission anticipée</li>
+            <li>Étude de la diversification internationale</li>
+            <li>Point sur la conformité fiscale et les optimisations possibles</li>
+          </ul>
+        </div>
+
+        <div style="text-align:center;margin-top:40px;padding-top:20px;border-top:2px solid var(--gold);font-size:0.8rem;color:var(--gray-dark);">
+          <p>Document confidentiel — Données fictives à titre de démonstration</p>
+          <p>Rhétorès Finance — Multi Family Office — Paris</p>
+        </div>
+      `;
+
+      document.getElementById('reportModal').classList.add('open');
+    }
+
+    function closeReporting() {
+      document.getElementById('reportModal').classList.remove('open');
+    }
+
+    // Fermer modal avec Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeReporting();
+    });
+
+    /* ═══════════════════════════════════════════
+       CONTACT — FORMULAIRE
+       ═══════════════════════════════════════════ */
+    function sendContact() {
+      const nom = document.getElementById('c-nom').value;
+      const email = document.getElementById('c-email').value;
+      const message = document.getElementById('c-message').value;
+      const mailto = `mailto:anderson.simon69@icloud.com?subject=${encodeURIComponent('Candidature Assistant Family Office Rhétores — ' + nom)}&body=${encodeURIComponent('De : ' + nom + ' (' + email + ')\n\n' + message)}`;
+      window.location.href = mailto;
+    }
+
+    /* ═══════════════════════════════════════════
+       MACRO & MARCHÉS — DONNÉES & RENDU
+       ═══════════════════════════════════════════ */
+
+    /** Indicateurs de marché — modifiez ce tableau pour mettre à jour les valeurs */
+    const marketIndicators = [
+      { name: 'Euro Stoxx 50',            value: '+4,2% YTD',   tag: 'Actions',        tagClass: 'macro-tag-actions', trend: 'pos' },
+      { name: 'S&P 500',                  value: '+6,8% YTD',   tag: 'Actions',        tagClass: 'macro-tag-actions', trend: 'pos' },
+      { name: 'Taux 10 ans France (OAT)', value: '2,35%',       tag: 'Taux',           tagClass: 'macro-tag-taux',    trend: 'neu' },
+      { name: 'Crédit High Yield Euro',   value: 'Spread 430 bps', tag: 'Crédit',      tagClass: 'macro-tag-credit',  trend: 'neg' },
+      { name: 'Indice Private Credit Global', value: '+3,1% YTD', tag: 'Private credit', tagClass: 'macro-tag-pc',   trend: 'pos' },
+    ];
+
+    /** News macro — modifiez ce tableau pour ajouter / mettre à jour les articles */
+    const macroNews = [
+      {
+        title: 'La BCE maintient ses taux directeurs : quelles conséquences pour l\'allocation obligataire ?',
+        source: 'Les Échos',
+        tag: 'Macro',
+        tagClass: 'macro-tag-taux',
+        url: '#'
+      },
+      {
+        title: 'Inflation US : le CPI core surprend à la baisse en février, le marché anticipe deux baisses de taux en 2026',
+        source: 'Financial Times',
+        tag: 'Macro',
+        tagClass: 'macro-tag-taux',
+        url: '#'
+      },
+      {
+        title: 'Private credit : les rachats suspendus sur deux fonds majeurs, le débat sur la liquidité relancé',
+        source: 'Bloomberg',
+        tag: 'Private credit',
+        tagClass: 'macro-tag-pc',
+        url: '#'
+      },
+      {
+        title: 'Géopolitique : impact des tensions commerciales sino-américaines sur les marchés émergents',
+        source: 'Reuters',
+        tag: 'Géopolitique',
+        tagClass: 'macro-tag-credit',
+        url: '#'
+      },
+      {
+        title: 'BlackRock lance un nouveau fonds de private credit investment grade à destination des clients privés',
+        source: 'BlackRock Insights',
+        tag: 'Private credit',
+        tagClass: 'macro-tag-pc',
+        url: '#'
+      },
+      {
+        title: 'CAC 40 : les valeurs du luxe portent la hausse, rotation sectorielle en vue au T2',
+        source: 'BFM Bourse',
+        tag: 'Marchés',
+        tagClass: 'macro-tag-actions',
+        url: '#'
+      },
+    ];
+
+    function renderMacroIndicators() {
+      const container = document.getElementById('macro-indicators');
+      const trendSymbols = { pos: '▲', neg: '▼', neu: '●' };
+      const trendClasses = { pos: 'macro-trend-pos', neg: 'macro-trend-neg', neu: 'macro-trend-neu' };
+
+      container.innerHTML = marketIndicators.map(ind => `
+        <div class="macro-ind-card">
+          <div class="macro-ind-header">
+            <span class="macro-ind-name">${ind.name}</span>
+          </div>
+          <div class="macro-ind-value">${ind.value}</div>
+          <div class="macro-ind-footer">
+            <span class="macro-tag ${ind.tagClass}">${ind.tag}</span>
+            <span class="macro-trend ${trendClasses[ind.trend]}">${trendSymbols[ind.trend]} ${ind.trend === 'pos' ? 'Positif' : ind.trend === 'neg' ? 'Négatif' : 'Neutre'}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMacroNews() {
+      const container = document.getElementById('macro-news');
+      container.innerHTML = macroNews.map(news => `
+        <div class="macro-news-card">
+          <h5>${news.title}</h5>
+          <div class="macro-news-source">${news.source} · <span class="macro-tag ${news.tagClass}">${news.tag}</span></div>
+          <a href="${news.url}" class="macro-news-link">Lire l'article →</a>
+        </div>
+      `).join('');
+    }
+
+    /* ═══════════════════════════════════════════
+       INITIALISATION
+       ═══════════════════════════════════════════ */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDecisions();
+      renderCRM();
+      renderMacroIndicators();
+      renderMacroNews();
+      // Dessiner les graphiques par défaut
+      drawDonut();
+      drawLine();
+    });
+
+    // Redessiner les graphiques au resize
+    window.addEventListener('resize', () => {
+      drawDonut();
+      drawLine();
+    });
+  </script>
+</body>
+</html>
